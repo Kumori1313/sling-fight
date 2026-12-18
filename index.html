@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111820">
+  <title>Sling Fight</title>
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <main id="app">
+    <canvas id="arena" tabindex="-1" aria-label="Sling Fight city"></canvas>
+
+    <section id="menu" class="screen home" aria-labelledby="title">
+      <header class="topline"><a href="/game-hub/" class="hub-link">← Game Hub</a><span class="topline-detail">Third-person · Browser game</span></header>
+      <div class="hero">
+        <div class="hero-rule"></div>
+        <h1 id="title">SLING<br><span>FIGHT</span></h1>
+        <p>Web-swing through the city and battle above the rooftops.</p>
+        <div class="home-actions">
+          <button type="button" id="online" class="primary">Online free-for-all <span>2–7 players ↗</span></button>
+          <button type="button" id="practice">Fight bots <span>Solo ↗</span></button>
+          <button type="button" id="roam">Free roam <span>Solo ↗</span></button>
+          <button type="button" id="training">Training <span>Solo ↗</span></button>
+        </div>
+      </div>
+      <footer class="home-footer"><button type="button" id="how-to">Controls <span>↗</span></button><span id="device-note">Keyboard, mouse or controller</span></footer>
+    </section>
+
+    <section id="dialog" class="screen modal" aria-labelledby="dialog-title" hidden>
+      <div class="panel">
+        <header class="panel-top"><div><a href="/game-hub/" class="hub-link">← Game Hub</a><h2 id="dialog-title"></h2></div>
+          <button type="button" id="dialog-close" aria-label="Back to title" class="icon">×</button></header>
+        <p id="notice" role="status" hidden></p>
+        <div id="dialog-content"></div>
+      </div>
+    </section>
+
+    <section id="hud" class="screen hud" aria-label="Match status" hidden>
+      <div class="hud-top">
+        <button type="button" id="pause" class="hud-button">Menu <span>Esc</span></button>
+        <div class="clock"><span id="match-mode"></span><strong id="match-time"></strong></div>
+        <span class="connection" id="connection" role="status"></span>
+      </div>
+      <div id="feed" class="feed"></div>
+      <div id="opponent-indicators" class="opponent-indicators" aria-hidden="true" hidden></div>
+      <aside id="training-hud" class="training-hud" aria-label="Training stats" hidden>
+        <p id="training-target" class="training-target"></p>
+        <dl>
+          <div><dt>Last hit</dt><dd id="training-last-hit">0</dd></div>
+          <div><dt>Total damage</dt><dd id="training-damage">0</dd></div>
+          <div><dt>Combo</dt><dd id="training-combo">0</dd></div>
+          <div><dt>Web stacks</dt><dd id="training-web">0 / 5</dd></div>
+        </dl>
+        <p id="training-tip" class="training-tip"></p>
+      </aside>
+      <div class="reticle" aria-hidden="true"></div>
+      <div id="combat-status" class="combat-status" hidden>
+        <span id="target-status"></span><strong id="combo-status"></strong>
+      </div>
+      <p class="prompt" id="prompt"></p>
+      <div class="point-launch" id="point-launch" hidden>
+        <span>Point launch</span><progress id="launch-charge" value="0" max="1" aria-label="Point launch charge"></progress>
+      </div>
+      <div class="hud-bottom">
+        <div class="vitals"><span id="health-value">100 HP</span><progress id="health" value="100" max="100" aria-label="Health"></progress></div>
+        <span id="speed"></span>
+        <span id="eliminations"></span>
+      </div>
+      <div id="live-scores" class="live-scores" hidden></div>
+    </section>
+  </main>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
